@@ -17,7 +17,8 @@ export default function ProjectList({ projects }) {
         return (
           <article
             key={pr.id}
-            className={`card project reveal${open ? " open" : ""}`}
+            className="card project reveal"
+            data-open={open}
             onClick={(e) => {
               if (e.target.closest("a")) return;
               toggle(pr.id);

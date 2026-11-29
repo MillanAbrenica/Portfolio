@@ -69,7 +69,7 @@ export default async function Home() {
               <div className="term">
                 <div className="bar"><b /><b /><b /><span>portfolio.sql</span></div>
                 <pre>
-                  <span className="kw">SELECT</span> * <span className="kw">FROM</span> mac{"\n"}
+                  <span className="kw">SELECT</span> * <span className="kw">FROM</span> millan{"\n"}
                   <span className="kw">WHERE</span> status = <span className="str">&apos;open_for_ojt&apos;</span>;{"\n"}
                   <span className="cm">-- 1 row returned</span>
                 </pre>
@@ -153,6 +153,9 @@ export default async function Home() {
               <a className="btn" href={`tel:${phoneHref}`}>{p.phone}</a>
               {p.github && <a className="btn" href={p.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
               {p.linkedin && <a className="btn" href={p.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
+              {p.facebook && (/^(https?:\/\/|(www\.)?(facebook|fb)\.com)/i.test(p.facebook)
+                ? <a className="btn" href={href(p.facebook)} target="_blank" rel="noopener noreferrer">Facebook</a>
+                : <span className="btn static">Facebook: {p.facebook}</span>)}
             </div>
           </div>
         </section>

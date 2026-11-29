@@ -367,3 +367,6 @@ footer a:hover { color: var(--b); }
 }
 .projects-scroll::-webkit-scrollbar { width: 6px; }
 .projects-scroll::-webkit-scrollbar-thumb { background: var(--b); border-radius: 6px; }
+
+.btn.static { cursor: default; }
+.btn.static:hover { transform: none; box-shadow: none; }

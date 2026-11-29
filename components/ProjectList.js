@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 const split = (s) => s.split(/,(?![^()]*\))/).map((x) => x.trim()).filter(Boolean);
 const lines = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean);
@@ -8,15 +8,23 @@ const href = (l) => (/^https?:\/\//.test(l) ? l : `https://${l}`);
 // Project cards: details stay hidden until the card is clicked, then expand with an animation.
 export default function ProjectList({ projects }) {
   const [openId, setOpenId] = useState(null);
-  const toggle = (id) => setOpenId((cur) => (cur === id ? null : id));
+  const refs = useRef({});
+  const toggle = (id) => {
+    const opening = openId !== id;
+    setOpenId(opening ? id : null);
+    // keep the expanded card in view inside the scroll box
+    if (opening) setTimeout(() => refs.current[id]?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 520);
+  };
 
   return (
+    <div className="projects-scroll" tabIndex={0} aria-label="Projects list, scrollable">
     <div className="projects">
       {projects.map((pr, i) => {
         const open = openId === pr.id;
         return (
           <article
             key={pr.id}
+            ref={(el) => (refs.current[pr.id] = el)}
             className="card project reveal"
             data-open={open}
             onClick={(e) => {
@@ -61,6 +69,7 @@ export default function ProjectList({ projects }) {
           </article>
         );
       })}
+    </div>
     </div>
   );
 }

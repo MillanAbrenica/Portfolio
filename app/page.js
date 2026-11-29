@@ -60,8 +60,10 @@ export default async function Home() {
 
             <div>
               <div className="photo">
-                <Image className="ph-light" src="/me.jpg" alt={p.name} width={520} height={520} priority />
-                <Image className="ph-dark" src="/me-dark.jpg" alt="" aria-hidden="true" width={520} height={520} priority />
+                <div className="flip">
+                  <Image className="ph-light" src="/me.jpg" alt={p.name} width={520} height={520} priority />
+                  <Image className="ph-dark" src="/me-dark.jpg" alt="" aria-hidden="true" width={520} height={520} priority />
+                </div>
               </div>
             <div className="card query">
               <div className="term">

@@ -10,7 +10,15 @@ export default function CertList({ certs }) {
     setOpen(c);
     dlg.current?.showModal();
   };
-  const close = () => dlg.current?.close();
+  const close = () => {
+    const d = dlg.current;
+    if (!d || !d.open || d.classList.contains("closing")) return;
+    d.classList.add("closing");
+    setTimeout(() => {
+      d.classList.remove("closing");
+      d.close();
+    }, 220);
+  };
 
   return (
     <>
@@ -50,6 +58,10 @@ export default function CertList({ certs }) {
         ref={dlg}
         className="cert-modal"
         onClose={() => setOpen(null)}
+        onCancel={(e) => {
+          e.preventDefault();
+          close();
+        }}
         onClick={(e) => e.target === dlg.current && close()}
       >
         {open && (

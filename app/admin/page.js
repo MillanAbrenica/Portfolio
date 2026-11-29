@@ -37,7 +37,10 @@ export default async function Admin({ searchParams }) {
     );
   }
 
-  const profile = getProfile();
+  const profile = await getProfile();
+  const sectionRows = Object.fromEntries(
+    await Promise.all(Object.keys(SECTIONS).map(async (t) => [t, await listRows(t)]))
+  );
 
   return (
     <div className="wrap admin">
@@ -67,7 +70,7 @@ export default async function Admin({ searchParams }) {
       {Object.entries(SECTIONS).map(([table, cfg]) => (
         <div key={table}>
           <h2 id={table}>{cfg.label}</h2>
-          {listRows(table).map((row) => (
+          {sectionRows[table].map((row) => (
             <details key={row.id} className="card">
               <summary>{cfg.title(row) || "(untitled)"} <small>order {row.sort}</small></summary>
               <form action={save} className="row">

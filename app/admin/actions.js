@@ -26,7 +26,7 @@ export async function save(formData) {
   await guard();
   const table = String(formData.get("table"));
   if (!SECTIONS[table]) return;
-  saveRow(table, Object.fromEntries(formData));
+  await saveRow(table, Object.fromEntries(formData));
   revalidatePath("/");
   revalidatePath("/admin");
 }
@@ -35,14 +35,14 @@ export async function remove(formData) {
   await guard();
   const table = String(formData.get("table"));
   if (!SECTIONS[table]) return;
-  deleteRow(table, formData.get("id"));
+  await deleteRow(table, formData.get("id"));
   revalidatePath("/");
   revalidatePath("/admin");
 }
 
 export async function updateProfile(formData) {
   await guard();
-  saveProfile(Object.fromEntries(PROFILE_FIELDS.map((f) => [f.name, formData.get(f.name)])));
+  await saveProfile(Object.fromEntries(PROFILE_FIELDS.map((f) => [f.name, formData.get(f.name)])));
   revalidatePath("/");
   revalidatePath("/admin");
 }

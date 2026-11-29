@@ -9,12 +9,14 @@ const split = (s) => s.split(/,(?![^()]*\))/).map((x) => x.trim()).filter(Boolea
 const lines = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean);
 const href = (l) => (/^https?:\/\//.test(l) ? l : `https://${l}`);
 
-export default function Home() {
-  const p = getProfile();
-  const projects = listRows("projects");
-  const certs = listRows("certifications");
-  const skills = listRows("skills");
-  const education = listRows("education");
+export default async function Home() {
+  const [p, projects, certs, skills, education] = await Promise.all([
+    getProfile(),
+    listRows("projects"),
+    listRows("certifications"),
+    listRows("skills"),
+    listRows("education"),
+  ]);
   const first = p.name.split(" ")[0] + " " + (p.name.split(" ")[1] ?? "");
   const rest = p.name.split(" ").slice(2).join(" ");
   const phoneHref = p.phone.replace(/[^\d+]/g, "");

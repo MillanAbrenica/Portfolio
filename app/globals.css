@@ -101,7 +101,14 @@ h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.08; margin: 0 0 36px;
 .toggle .moon { display: none; }
 [data-theme="dark"] .toggle .sun { display: none; }
 [data-theme="dark"] .toggle .moon { display: block; }
-@media (max-width: 720px) { .nav .links a:not(.keep) { display: none; } }
+@media (max-width: 720px) {
+  .nav { width: 94vw; padding: 5px 6px 5px 14px; top: 10px; }
+  .nav .logo { margin-right: 4px; }
+  .nav .links { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .nav .links::-webkit-scrollbar { display: none; }
+  .nav .links a { padding: 7px 10px; font-size: 0.82rem; white-space: nowrap; flex: none; }
+  .toggle { width: 34px; height: 34px; margin-left: 2px; flex: none; }
+}
 
 /* ---------- Hero ---------- */
 .hero { min-height: min(100svh, 880px); display: grid; align-items: center; padding: 110px 0 60px; }

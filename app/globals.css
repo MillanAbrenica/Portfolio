@@ -320,3 +320,10 @@ footer a:hover { color: var(--b); }
   .cert .sep { display: none; }
   .cert .view { display: block; margin-top: 2px; }
 }
+
+/* Photo swaps with the theme (smooth crossfade) */
+.photo { position: relative; }
+.photo img { transition: opacity 0.7s ease, transform 0.7s ease; }
+.photo .ph-dark { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); opacity: 0; transform: scale(1.04); }
+[data-theme="dark"] .photo .ph-dark { opacity: 1; transform: none; }
+[data-theme="dark"] .photo .ph-light { opacity: 0; transform: scale(0.96); }

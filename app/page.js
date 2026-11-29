@@ -1,6 +1,7 @@
 import { getProfile, listRows } from "@/lib/db";
 import ThemeToggle from "@/components/ThemeToggle";
 import Image from "next/image";
+import CertList from "@/components/CertList";
 import Effects from "@/components/Effects";
 
 export const dynamic = "force-dynamic"; // always show the latest data from the database
@@ -131,17 +132,7 @@ export default async function Home() {
         <section id="certs" className="wrap">
           <div className="eyebrow reveal">04 · Certifications</div>
           <h2 className="reveal">Proof I <span className="gtext">keep learning.</span></h2>
-          <div className="timeline-scroll" tabIndex={0} aria-label="Certifications list, scrollable">
-          <div className="timeline">
-            {certs.map((c) => (
-              <div key={c.id} className="card cert reveal">
-                <i className="node" />
-                <div><h3>{c.name}</h3><p>{c.issuer}</p></div>
-                <span className={`tag ${c.status === "Awarded" ? "" : "done"}`}>{c.status} · {c.date}</span>
-              </div>
-            ))}
-          </div>
-          </div>
+          <CertList certs={certs} />
         </section>
 
         {/* EDUCATION */}

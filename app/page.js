@@ -1,6 +1,7 @@
 import { getProfile, listRows } from "@/lib/db";
 import ThemeToggle from "@/components/ThemeToggle";
 import Image from "next/image";
+import ProjectList from "@/components/ProjectList";
 import CertList from "@/components/CertList";
 import Effects from "@/components/Effects";
 
@@ -98,21 +99,7 @@ export default async function Home() {
         <section id="projects" className="wrap">
           <div className="eyebrow reveal">02 · Projects</div>
           <h2 className="reveal">Things I&apos;ve <span className="gtext">built &amp; shipped.</span></h2>
-          <div className="projects">
-            {projects.map((pr, i) => (
-              <article key={pr.id} className="card project reveal">
-                <div className="idx gtext">{String(i + 1).padStart(2, "0")}</div>
-                <div>
-                  {pr.kind && <div className="kind">{pr.kind}</div>}
-                  <h3>{pr.title}</h3>
-                  <p className="role">{pr.role}</p>
-                  <ul>{lines(pr.bullets).map((b, j) => <li key={j}>{b}</li>)}</ul>
-                  <div className="chips">{split(pr.stack).map((s) => <span className="chip" key={s}>{s}</span>)}</div>
-                  {pr.link && <a className="visit gtext" href={href(pr.link)} target="_blank" rel="noopener noreferrer">{pr.link} <span>→</span></a>}
-                </div>
-              </article>
-            ))}
-          </div>
+          <ProjectList projects={projects} />
         </section>
 
         {/* SKILLS */}

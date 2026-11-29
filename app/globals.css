@@ -327,3 +327,28 @@ footer a:hover { color: var(--b); }
 .photo .ph-dark { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); opacity: 0; transform: scale(1.04); }
 [data-theme="dark"] .photo .ph-dark { opacity: 1; transform: none; }
 [data-theme="dark"] .photo .ph-light { opacity: 0; transform: scale(0.96); }
+
+/* ---------- Expandable projects ---------- */
+.project { cursor: pointer; transition: border-color 0.25s, box-shadow 0.25s; }
+.project:hover { border-color: var(--b); }
+.project.open { border-color: var(--b); box-shadow: 0 0 40px -18px var(--b); }
+.proj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; outline: none; }
+.proj-head:focus-visible { outline: 2px solid var(--b); outline-offset: 6px; border-radius: 10px; }
+.project .role { margin-bottom: 4px; }
+.chev { display: inline-flex; align-items: center; gap: 8px; flex: none; margin-top: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); font-family: var(--mono); font-size: 0.74rem; color: var(--muted); transition: color 0.2s, border-color 0.2s, background 0.2s; }
+.project:hover .chev { color: var(--fg); border-color: var(--b); }
+.chev svg { transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.4, 1); }
+.project.open .chev svg { transform: rotate(180deg); }
+.project.open .chev { background: var(--grad); color: #fff; border-color: transparent; }
+.proj-body { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.5s cubic-bezier(0.3, 0.9, 0.3, 1), opacity 0.4s ease; }
+.project.open .proj-body { grid-template-rows: 1fr; opacity: 1; }
+.proj-inner { overflow: hidden; min-height: 0; padding-top: 0; }
+.project.open .proj-inner { padding-top: 14px; }
+.proj-inner ul { margin-bottom: 20px; }
+.proj-inner li, .proj-inner .chips, .proj-inner .visit { transform: translateY(12px); opacity: 0; transition: transform 0.5s ease, opacity 0.5s ease; }
+.project.open .proj-inner li { transform: none; opacity: 1; transition-delay: var(--d, 0ms); }
+.project.open .proj-inner .chips { transform: none; opacity: 1; transition-delay: 380ms; }
+.project.open .proj-inner .visit { transform: none; opacity: 1; transition-delay: 460ms; }
+.proj-inner .visit { display: inline-block; }
+@media (max-width: 640px) { .chev-label { display: none; } .chev { padding: 8px; } }
+@media (prefers-reduced-motion: reduce) { .proj-body, .proj-inner li, .proj-inner .chips, .proj-inner .visit, .chev svg { transition-duration: 0.01s; transition-delay: 0s !important; } }

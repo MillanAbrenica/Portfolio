@@ -1,5 +1,6 @@
 import { getProfile, listRows } from "@/lib/db";
 import ThemeToggle from "@/components/ThemeToggle";
+import Image from "next/image";
 import Effects from "@/components/Effects";
 
 export const dynamic = "force-dynamic"; // always show the latest data from the database
@@ -55,6 +56,10 @@ export default async function Home() {
               </div>
             </div>
 
+            <div>
+              <div className="photo">
+                <Image src="/me.jpg" alt={p.name} width={520} height={520} priority />
+              </div>
             <div className="card query">
               <div className="term">
                 <div className="bar"><b /><b /><b /><span>portfolio.sql</span></div>
@@ -68,6 +73,7 @@ export default async function Home() {
                   <tbody><tr><td className="n gtext">{projects.length}</td><td className="n gtext">{skills.reduce((n, s) => n + split(s.items).length, 0)}</td><td className="n gtext">{certs.length}</td></tr></tbody>
                 </table>
               </div>
+            </div>
             </div>
           </div>
         </header>

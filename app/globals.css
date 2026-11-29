@@ -1,33 +1,33 @@
 :root {
-  --bg: #f6f3ff;
-  --fg: #1b1530;
-  --muted: #5d5878;
+  --bg: #fbf6f5;
+  --fg: #160b0d;
+  --muted: #6e5559;
   --card: rgba(255, 255, 255, 0.72);
   --card-solid: #ffffff;
-  --line: rgba(80, 50, 160, 0.14);
-  --a: #7c3aed; /* violet */
-  --b: #ec4899; /* pink */
-  --c: #f97316; /* orange */
-  --d: #06b6d4; /* cyan */
-  --grad: linear-gradient(120deg, var(--a), var(--b) 45%, var(--c));
+  --line: rgba(140, 20, 30, 0.16);
+  --a: #7f1d1d; /* deep maroon */
+  --b: #dc2626; /* red */
+  --c: #ff4d4d; /* bright red */
+  --d: #450a0a; /* near-black red */
+  --grad: linear-gradient(120deg, var(--a), var(--b) 50%, var(--c));
   --grad-cool: linear-gradient(120deg, var(--d), var(--a) 60%, var(--b));
   --blob-opacity: 0.55;
-  --shadow: 0 20px 50px -20px rgba(90, 50, 190, 0.35);
+  --shadow: 0 20px 50px -20px rgba(150, 20, 30, 0.35);
   --mono: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #0a0716;
-  --fg: #f1edff;
-  --muted: #a39cc4;
-  --card: rgba(24, 18, 46, 0.62);
-  --card-solid: #151029;
-  --line: rgba(190, 160, 255, 0.16);
-  --a: #a78bfa;
-  --b: #f472b6;
-  --c: #fb923c;
-  --d: #22d3ee;
+  --bg: #070405;
+  --fg: #f7eeee;
+  --muted: #b39a9c;
+  --card: rgba(26, 12, 14, 0.66);
+  --card-solid: #170b0d;
+  --line: rgba(255, 110, 110, 0.18);
+  --a: #b91c1c;
+  --b: #ef4444;
+  --c: #ff6b6b;
+  --d: #7f1d1d;
   --blob-opacity: 0.4;
   --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
   color-scheme: dark;
@@ -258,3 +258,7 @@ footer a:hover { color: var(--b); }
 .admin .err { color: #ef4444; font-size: 0.9rem; }
 .admin .pill { position: sticky; top: 74px; z-index: 5; }
 .anchors { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+
+/* ---------- Profile photo ---------- */
+.photo { position: relative; width: min(260px, 60vw); aspect-ratio: 1; margin: 0 auto 26px; border-radius: 50%; padding: 5px; background: var(--grad); box-shadow: 0 0 60px -10px var(--b); }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 50%; display: block; border: 4px solid var(--bg); }

@@ -131,6 +131,7 @@ export default async function Home() {
         <section id="certs" className="wrap">
           <div className="eyebrow reveal">04 · Certifications</div>
           <h2 className="reveal">Proof I <span className="gtext">keep learning.</span></h2>
+          <div className="timeline-scroll" tabIndex={0} aria-label="Certifications list, scrollable">
           <div className="timeline">
             {certs.map((c) => (
               <div key={c.id} className="card cert reveal">
@@ -139,6 +140,7 @@ export default async function Home() {
                 <span className={`tag ${c.status === "Awarded" ? "" : "done"}`}>{c.status} · {c.date}</span>
               </div>
             ))}
+          </div>
           </div>
         </section>
 
@@ -152,7 +154,7 @@ export default async function Home() {
               <h3>{e.degree}</h3>
               <div className="meta">{e.school}</div>
               {e.details && <>
-                <p style={{ margin: "16px 0 10px", fontFamily: "var(--mono)", fontSize: ".8rem", color: "var(--muted)" }}>RELEVANT COURSEWORK</p>
+                <p style={{ margin: "16px 0 10px", fontFamily: "var(--mono)", fontSize: ".8rem", color: "var(--muted)" }}>COURSEWORK & HONORS</p>
                 <div className="chips">{split(e.details).map((d) => <span className="chip" key={d}>{d}</span>)}</div>
               </>}
             </div>

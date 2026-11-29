@@ -307,3 +307,16 @@ footer a:hover { color: var(--b); }
 @media (prefers-reduced-motion: reduce) {
   .cert-modal[open], .cert-modal[open]::backdrop, .cert-modal[open] img, .cert-modal.closing, .cert-modal.closing::backdrop { animation-duration: 0.01s; }
 }
+
+/* ---------- Mobile fixes ---------- */
+.edu h3 { line-height: 1.2; }
+.edu .tag { display: inline-block; }
+@media (max-width: 720px) {
+  .tag { white-space: normal; max-width: 100%; line-height: 1.4; border-radius: 16px; }
+  .edu h3 { font-size: 1.3rem; }
+  .edu .meta { font-size: 0.95rem; line-height: 1.5; }
+  .cert { padding: 16px 18px; }
+  .cert .tag { text-align: left; }
+  .cert .sep { display: none; }
+  .cert .view { display: block; margin-top: 2px; }
+}

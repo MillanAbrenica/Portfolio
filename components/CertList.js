@@ -45,7 +45,7 @@ export default function CertList({ certs }) {
                 <i className="node" />
                 <div>
                   <h3>{c.name}</h3>
-                  <p>{c.issuer}{clickable && <span className="view"> · View certificate ↗</span>}</p>
+                  <p>{c.issuer}{clickable && <><span className="sep"> · </span><span className="view">View certificate ↗</span></>}</p>
                 </div>
                 <span className={`tag ${c.status === "Awarded" ? "" : "done"}`}>{c.status} · {c.date}</span>
               </div>

@@ -37,9 +37,7 @@
   --radius: 20px;
   --radius-sm: 12px;
   --nav-h: 64px;
-  --font-display: "Sora", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Manrope", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* --font-display, --font-body and --font-mono are set by next/font/local in app/layout.js */
   color-scheme: light;
 }
 

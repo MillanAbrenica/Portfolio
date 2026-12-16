@@ -1,4 +1,33 @@
 import "./globals.css";
+import localFont from "next/font/local";
+
+// Self-hosted fonts: no external requests, so nothing can block rendering.
+const display = localFont({
+  src: "./fonts/sora-latin.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  variable: "--font-display",
+  fallback: ["Segoe UI", "system-ui", "sans-serif"],
+});
+
+const body = localFont({
+  src: "./fonts/manrope-latin.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  variable: "--font-body",
+  fallback: ["Segoe UI", "system-ui", "sans-serif"],
+});
+
+const mono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "400 600",
+  style: "normal",
+  display: "swap",
+  variable: "--font-mono",
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+});
 
 export const metadata = {
   title: "Mac Millan Abrenica — Portfolio",
@@ -17,14 +46,12 @@ const themeScript = `try{var q=new URLSearchParams(location.search).get('theme')
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap"
-        />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>

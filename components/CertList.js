@@ -42,12 +42,16 @@ export default function CertList({ certs }) {
               : {};
             return (
               <div key={c.id} className={`card cert reveal${clickable ? " clickable" : ""}`} {...props}>
-                <i className="node" />
-                <div>
+                <i className="node" aria-hidden="true" />
+                <div className="cert-main">
                   <h3>{c.name}</h3>
-                  <p>{c.issuer}{clickable && <><span className="sep"> · </span><span className="view">View certificate ↗</span></>}</p>
+                  <p>{c.issuer}</p>
+                  {clickable && <span className="view">View certificate</span>}
                 </div>
-                <span className={`tag ${c.status === "Awarded" ? "" : "done"}`}>{c.status} · {c.date}</span>
+                <div className="cert-meta">
+                  <span className="cert-date">{c.date}</span>
+                  <span className={`tag ${c.status === "Awarded" ? "" : "done"}`}>{c.status}</span>
+                </div>
               </div>
             );
           })}

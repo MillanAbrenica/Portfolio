@@ -9,7 +9,6 @@ export const dynamic = "force-dynamic"; // always show the latest data from the 
 
 // split on commas, but not inside (parentheses)
 const split = (s) => s.split(/,(?![^()]*\))/).map((x) => x.trim()).filter(Boolean);
-const lines = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean);
 const href = (l) => (/^https?:\/\//.test(l) ? l : `https://${l}`);
 
 export default async function Home() {
@@ -20,148 +19,220 @@ export default async function Home() {
     listRows("skills"),
     listRows("education"),
   ]);
-  const first = p.name.split(" ")[0] + " " + (p.name.split(" ")[1] ?? "");
-  const rest = p.name.split(" ").slice(2).join(" ");
+  const nameParts = (p.name ?? "").trim().split(/\s+/);
+  const first = nameParts.slice(0, 2).join(" ");
+  const rest = nameParts.slice(2).join(" ");
   const phoneHref = p.phone.replace(/[^\d+]/g, "");
+  const skillCount = skills.reduce((n, s) => n + split(s.items).length, 0);
 
   return (
     <>
       <Effects />
-      <nav className="nav">
-        <a className="logo gtext" href="#top">mm.</a>
-        <div className="links">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#certs">Certs</a>
-          <a href="#education">Education</a>
-          <a className="keep" href="#contact">Contact</a>
+      <a className="skip" href="#top">Skip to content</a>
+
+      <header className="nav">
+        <div className="nav-inner">
+          <a className="brand" href="#top" aria-label={`${p.name} — back to top`}>
+            <span className="brand-mark" aria-hidden="true">M</span>
+            <span className="brand-text">{p.name}</span>
+          </a>
+          <nav className="links" aria-label="Sections">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#certs">Certifications</a>
+            <a href="#education">Education</a>
+          </nav>
+          <div className="nav-end">
+            <a className="btn primary nav-cta" href="#contact">Contact</a>
+            <ThemeToggle />
+          </div>
         </div>
-        <ThemeToggle />
-      </nav>
+        <div className="progress" aria-hidden="true"><i /></div>
+      </header>
 
       <main id="top">
         {/* HERO */}
-        <header className="hero">
+        <section className="hero">
           <div className="wrap hero-grid">
-            <div>
+            <div className="hero-copy">
               {p.status && <span className="badge"><i className="dot" />{p.status}</span>}
+              <p className="kicker">Hello, I&apos;m</p>
               <h1>
-                <span className="mid">Hi, I&apos;m</span>
-                <span className="gtext">{first}</span>
-                {rest && <><br />{rest}</>}
+                {first}
+                {rest && <><br /><span>{rest}</span></>}
               </h1>
-              <p className="headline">{p.headline}<span className="caret" /></p>
+              {p.headline && <p className="headline">{p.headline}</p>}
               <div className="cta">
-                <a className="btn primary" href="#projects">See my work</a>
+                <a className="btn primary" href="#projects">View projects</a>
                 <a className="btn" href="#contact">Get in touch</a>
               </div>
             </div>
 
-            <div>
-              <div className="photo">
-                <div className="flip">
-                  <Image className="ph-light" src="/me.jpg" alt={p.name} width={520} height={520} priority />
-                  <Image className="ph-dark" src="/me-dark.jpg" alt="" aria-hidden="true" width={520} height={520} priority />
+            <div className="hero-visual">
+              <div className="portrait">
+                <span className="portrait-ring" aria-hidden="true" />
+                <div className="portrait-frame">
+                  <div className="flip">
+                    <Image className="ph-light" src="/me.jpg" alt={p.name} width={640} height={640} priority />
+                    <Image className="ph-dark" src="/me-dark.jpg" alt="" aria-hidden="true" width={640} height={640} priority />
+                  </div>
                 </div>
               </div>
-            <div className="card query">
-              <div className="term">
-                <div className="bar"><b /><b /><b /><span>portfolio.sql</span></div>
-                <pre>
-                  <span className="kw">SELECT</span> * <span className="kw">FROM</span> millan{"\n"}
-                  <span className="kw">WHERE</span> status = <span className="str">&apos;open_for_ojt&apos;</span>;{"\n"}
-                  <span className="cm">-- 1 row returned</span>
-                </pre>
-                <table>
-                  <thead><tr><th>projects</th><th>skills</th><th>certs</th></tr></thead>
-                  <tbody><tr><td className="n gtext">{projects.length}</td><td className="n gtext">{skills.reduce((n, s) => n + split(s.items).length, 0)}</td><td className="n gtext">{certs.length}</td></tr></tbody>
-                </table>
-              </div>
-            </div>
+
+              <aside className="query" aria-label="Portfolio at a glance">
+                <div className="term">
+                  <div className="term-head">
+                    <span className="term-dots" aria-hidden="true"><i /><i /><i /></span>
+                    <span className="term-file">portfolio.sql</span>
+                  </div>
+                  <pre>
+                    <span className="kw">SELECT</span> * <span className="kw">FROM</span> millan{"\n"}
+                    <span className="kw">WHERE</span> status = <span className="str">&apos;open_for_ojt&apos;</span>;{"\n"}
+                    <span className="cm">-- 1 row returned</span>
+                  </pre>
+                  <table>
+                    <thead><tr><th>Projects</th><th>Skills</th><th>Certs</th></tr></thead>
+                    <tbody>
+                      <tr>
+                        <td className="n">{projects.length}</td>
+                        <td className="n">{skillCount}</td>
+                        <td className="n">{certs.length}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </aside>
             </div>
           </div>
-        </header>
+        </section>
 
         {/* ABOUT */}
-        <section id="about" className="wrap reveal">
-          <div className="eyebrow">01 · About</div>
-          <h2>Data, systems, <span className="gtext">and the screens people use.</span></h2>
-          <div className="about">
-            <div className="card"><p>{p.summary}</p></div>
-            <div className="card facts">
-              <div className="fact"><small>Location</small><span>{p.location}</span></div>
-              <div className="fact"><small>Languages</small><span>{p.languages}</span></div>
-              <div className="fact"><small>Focus</small><span>{p.headline}</span></div>
+        <section id="about" className="section">
+          <div className="wrap">
+            <div className="section-head reveal">
+              <span className="section-tag">About</span>
+              <h2>Data, systems, and the screens people use.</h2>
+            </div>
+            <div className="about-grid">
+              <div className="card about-lead reveal">
+                <p>{p.summary}</p>
+              </div>
+              <dl className="card facts reveal">
+                <div className="fact">
+                  <dt>Location</dt>
+                  <dd>{p.location}</dd>
+                </div>
+                <div className="fact">
+                  <dt>Languages</dt>
+                  <dd>{p.languages}</dd>
+                </div>
+                <div className="fact">
+                  <dt>Focus</dt>
+                  <dd>{p.headline}</dd>
+                </div>
+              </dl>
             </div>
           </div>
         </section>
 
         {/* PROJECTS */}
-        <section id="projects" className="wrap">
-          <div className="eyebrow reveal">02 · Projects</div>
-          <h2 className="reveal">Things I&apos;ve <span className="gtext">built &amp; shipped.</span></h2>
-          <ProjectList projects={projects} />
+        <section id="projects" className="section">
+          <div className="wrap">
+            <div className="section-head reveal">
+              <span className="section-tag">Projects</span>
+              <h2>Things I&apos;ve built and shipped.</h2>
+            </div>
+            <ProjectList projects={projects} />
+          </div>
         </section>
 
         {/* SKILLS */}
-        <section id="skills" className="wrap">
-          <div className="eyebrow reveal">03 · Skills</div>
-          <h2 className="reveal">My <span className="gtext">toolbox.</span></h2>
-          <div className="skills">
-            {skills.map((s) => (
-              <div key={s.id} className="card reveal">
-                <h3>{s.category}</h3>
-                <div className="chips">{split(s.items).map((x) => <span className="chip" key={x}>{x}</span>)}</div>
-              </div>
+        <section id="skills" className="section">
+          <div className="wrap">
+            <div className="section-head reveal">
+              <span className="section-tag">Skills</span>
+              <h2>Tools I work with every day.</h2>
+            </div>
+            <div className="skills reveal">
+              {skills.map((s) => (
+                <div key={s.id} className="skill">
+                  <h3>{s.category}</h3>
+                  <div className="chips">
+                    {split(s.items).map((x) => <span className="chip" key={x}>{x}</span>)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CERTIFICATIONS */}
+        <section id="certs" className="section">
+          <div className="wrap">
+            <div className="section-head reveal">
+              <span className="section-tag">Certifications</span>
+              <h2>Proof I keep learning.</h2>
+            </div>
+            <CertList certs={certs} />
+          </div>
+        </section>
+
+        {/* EDUCATION */}
+        <section id="education" className="section">
+          <div className="wrap">
+            <div className="section-head reveal">
+              <span className="section-tag">Education</span>
+              <h2>Where I&apos;m studying.</h2>
+            </div>
+            {education.map((e) => (
+              <article key={e.id} className="card edu reveal">
+                <span className="tag">{e.period}</span>
+                <h3>{e.degree}</h3>
+                <div className="meta">{e.school}</div>
+                {e.details && (
+                  <>
+                    <div className="edu-sub">Coursework &amp; honors</div>
+                    <div className="chips">
+                      {split(e.details).map((d) => <span className="chip" key={d}>{d}</span>)}
+                    </div>
+                  </>
+                )}
+              </article>
             ))}
           </div>
         </section>
 
-        {/* CERTS */}
-        <section id="certs" className="wrap">
-          <div className="eyebrow reveal">04 · Certifications</div>
-          <h2 className="reveal">Proof I <span className="gtext">keep learning.</span></h2>
-          <CertList certs={certs} />
-        </section>
-
-        {/* EDUCATION */}
-        <section id="education" className="wrap">
-          <div className="eyebrow reveal">05 · Education</div>
-          <h2 className="reveal">Where I&apos;m <span className="gtext">studying.</span></h2>
-          {education.map((e) => (
-            <div key={e.id} className="card edu reveal" style={{ marginBottom: 18 }}>
-              <span className="tag">{e.period}</span>
-              <h3>{e.degree}</h3>
-              <div className="meta">{e.school}</div>
-              {e.details && <>
-                <p style={{ margin: "16px 0 10px", fontFamily: "var(--mono)", fontSize: ".8rem", color: "var(--muted)" }}>COURSEWORK & HONORS</p>
-                <div className="chips">{split(e.details).map((d) => <span className="chip" key={d}>{d}</span>)}</div>
-              </>}
-            </div>
-          ))}
-        </section>
-
         {/* CONTACT */}
-        <section id="contact" className="wrap reveal">
-          <div className="card contact">
-            <div className="eyebrow" style={{ justifyContent: "center" }}>06 · Contact</div>
-            <h2>Let&apos;s build something <span className="gtext">together.</span></h2>
-            <p>I&apos;m looking for an OJT placement where I can learn from a real team and contribute from day one.</p>
-            <div className="cta">
-              <a className="btn primary" href={`mailto:${p.email}`}>{p.email}</a>
-              <a className="btn" href={`tel:${phoneHref}`}>{p.phone}</a>
-              {p.github && <a className="btn" href={p.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
-              {p.linkedin && <a className="btn" href={p.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
-              {p.facebook && (/^(https?:\/\/|(www\.)?(facebook|fb)\.com)/i.test(p.facebook)
-                ? <a className="btn" href={href(p.facebook)} target="_blank" rel="noopener noreferrer">Facebook</a>
-                : <span className="btn static">Facebook: {p.facebook}</span>)}
+        <section id="contact" className="section">
+          <div className="wrap">
+            <div className="card contact reveal">
+              <span className="section-tag">Contact</span>
+              <h2>Let&apos;s build something together.</h2>
+              <p>I&apos;m looking for an OJT placement where I can learn from a real team and contribute from day one.</p>
+              <div className="cta">
+                <a className="btn primary" href={`mailto:${p.email}`}>{p.email}</a>
+                <a className="btn" href={`tel:${phoneHref}`}>{p.phone}</a>
+                {p.github && <a className="btn" href={p.github} target="_blank" rel="noopener noreferrer">GitHub</a>}
+                {p.linkedin && <a className="btn" href={p.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
+                {p.facebook && (/^(https?:\/\/|(www\.)?(facebook|fb)\.com)/i.test(p.facebook)
+                  ? <a className="btn" href={href(p.facebook)} target="_blank" rel="noopener noreferrer">Facebook</a>
+                  : <span className="btn static">Facebook: {p.facebook}</span>)}
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer>© {new Date().getFullYear()} {p.name} · built with Next.js · <a href="/admin">admin</a></footer>
+      <footer className="site-footer">
+        <div className="wrap footer-inner">
+          <span>© {new Date().getFullYear()} {p.name}</span>
+          <span className="footer-links">
+            <span>Built with Next.js</span>
+            <a href="/admin">Admin</a>
+          </span>
+        </div>
+      </footer>
     </>
   );
 }

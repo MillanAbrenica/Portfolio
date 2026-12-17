@@ -22,38 +22,55 @@ export default function CertList({ certs }) {
 
   return (
     <>
-      <div className="timeline-scroll" tabIndex={0} aria-label="Certifications list, scrollable">
-        <div className="timeline">
+      <div className="certs-scroll" tabIndex={0} aria-label="Certifications, scrollable">
+        <div className="cert-gallery" aria-label="Certifications">
           {certs.map((c) => {
-            const clickable = Boolean(c.file);
-            const props = clickable
-              ? {
-                  role: "button",
-                  tabIndex: 0,
-                  "aria-label": `View certificate: ${c.name}`,
-                  onClick: () => show(c),
-                  onKeyDown: (e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      show(c);
-                    }
-                  },
-                }
-              : {};
-            return (
-              <div key={c.id} className={`cert reveal${clickable ? " clickable" : ""}`} {...props}>
-                <div className="cert-meta">
-                  <span className="cert-date">{c.date}</span>
-                  <span className={`tag ${c.status === "Awarded" ? "" : "done"}`}>{c.status}</span>
+          const clickable = Boolean(c.file);
+          const props = clickable
+            ? {
+                role: "button",
+                tabIndex: 0,
+                "aria-label": `View certificate: ${c.name}`,
+                onClick: () => show(c),
+                onKeyDown: (e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    show(c);
+                  }
+                },
+              }
+            : {};
+          return (
+            <div key={c.id} className={`cert-folder reveal${clickable ? " clickable" : ""}`} {...props}>
+              <span className="cert-tab">
+                <span className="cert-date">{c.date}</span>
+              </span>
+              <div className="cert-pocket">
+                <span className="cert-sheet s1" aria-hidden="true" />
+                <span className="cert-sheet s2" aria-hidden="true" />
+                <div className="cert-preview">
+                  {c.file ? (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`/certificates/${c.file}.jpg`} alt="" loading="lazy" decoding="async" />
+                      <span className="cert-zoom" aria-hidden="true">Preview ↗</span>
+                    </>
+                  ) : (
+                    <span className="cert-preview-empty" aria-hidden="true">No preview</span>
+                  )}
                 </div>
-                <div className="cert-main">
-                  <h3>{c.name}</h3>
-                  <p>{c.issuer}</p>
+              </div>
+              <div className="cert-info">
+                <h3>{c.name}</h3>
+                <p>{c.issuer}</p>
+                <div className="cert-foot">
+                  <span className={`tag ${c.status === "Awarded" ? "" : "done"}`}>{c.status}</span>
                   {clickable && <span className="view">View certificate</span>}
                 </div>
               </div>
-            );
-          })}
+            </div>
+          );
+        })}
         </div>
       </div>
 

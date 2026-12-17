@@ -74,8 +74,8 @@ export default async function Home() {
                 <span className="portrait-ring" aria-hidden="true" />
                 <div className="portrait-frame">
                   <div className="flip">
-                    <Image className="ph-light" src="/me.jpg" alt={p.name} width={640} height={640} priority />
-                    <Image className="ph-dark" src="/me-dark.jpg" alt="" aria-hidden="true" width={640} height={640} priority />
+                    <Image className="ph-light" src="/me-portrait.jpg" alt={p.name} width={640} height={640} priority />
+                    <Image className="ph-dark" src="/me-portrait-dark.jpg" alt="" aria-hidden="true" width={640} height={640} priority />
                   </div>
                 </div>
               </div>
@@ -115,24 +115,58 @@ export default async function Home() {
               <h2>Data, systems, and the screens people use.</h2>
             </div>
           </div>
-          <dl className="about-board reveal">
-            <div className="about-row">
-              <dt>Profile</dt>
-              <dd className="about-summary">{p.summary}</dd>
+          <div className="about-bento reveal">
+            <article className="bento about-bio">
+              <div className="bio-top">
+                <span className="bio-label"><i aria-hidden="true" />Profile</span>
+                <span className="bio-file">~/about.md</span>
+              </div>
+              <p>{p.summary}</p>
+              <div className="bio-sign">
+                <Image className="bio-avatar" src="/me-portrait.jpg" alt="" aria-hidden="true" width={88} height={88} />
+                <span className="bio-identity">
+                  <strong>{p.name}</strong>
+                  {p.status ? (
+                    <small><i className="bio-dot" aria-hidden="true" />{p.status}</small>
+                  ) : p.headline ? (
+                    <small>{p.headline}</small>
+                  ) : null}
+                </span>
+              </div>
+            </article>
+
+            <div className="about-facts">
+              <div className="bento fact-tile">
+                <span className="tile-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" /><circle cx="12" cy="10" r="2.6" /></svg>
+                </span>
+                <div className="tile-copy">
+                  <span className="tile-label">Location</span>
+                  <strong className="tile-value">{p.location}</strong>
+                </div>
+              </div>
+
+              <div className="bento fact-tile">
+                <span className="tile-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.8 2.6 4.2 5.6 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.6-4.2-9S9.2 5.6 12 3Z" /></svg>
+                </span>
+                <div className="tile-copy">
+                  <span className="tile-label">Languages</span>
+                  <strong className="tile-value">{p.languages}</strong>
+                </div>
+              </div>
+
+              <div className="bento fact-tile wide">
+                <span className="tile-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3.2" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
+                </span>
+                <div className="tile-copy">
+                  <span className="tile-label">Focus</span>
+                  <strong className="tile-value">{p.headline}</strong>
+                </div>
+              </div>
             </div>
-            <div className="about-row">
-              <dt>Location</dt>
-              <dd>{p.location}</dd>
-            </div>
-            <div className="about-row">
-              <dt>Languages</dt>
-              <dd>{p.languages}</dd>
-            </div>
-            <div className="about-row">
-              <dt>Focus</dt>
-              <dd>{p.headline}</dd>
-            </div>
-          </dl>
+          </div>
         </section>
 
         {/* PROJECTS */}

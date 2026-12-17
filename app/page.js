@@ -74,8 +74,8 @@ export default async function Home() {
                 <span className="portrait-ring" aria-hidden="true" />
                 <div className="portrait-frame">
                   <div className="flip">
-                    <Image className="ph-light" src="/me-portrait.jpg" alt={p.name} width={640} height={640} priority />
-                    <Image className="ph-dark" src="/me-portrait-dark.jpg" alt="" aria-hidden="true" width={640} height={640} priority />
+                    <Image className="ph-light" src="/me-light.jpg" alt={p.name} width={640} height={640} priority />
+                    <Image className="ph-dark" src="/me-night.jpg" alt="" aria-hidden="true" width={640} height={640} priority />
                   </div>
                 </div>
               </div>
@@ -123,7 +123,8 @@ export default async function Home() {
               </div>
               <p>{p.summary}</p>
               <div className="bio-sign">
-                <Image className="bio-avatar" src="/me-portrait.jpg" alt="" aria-hidden="true" width={88} height={88} />
+                <Image className="bio-avatar bio-avatar-light" src="/me-light.jpg" alt="" aria-hidden="true" width={88} height={88} />
+                <Image className="bio-avatar bio-avatar-dark" src="/me-night.jpg" alt="" aria-hidden="true" width={88} height={88} />
                 <span className="bio-identity">
                   <strong>{p.name}</strong>
                   {p.status ? (

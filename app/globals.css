@@ -752,6 +752,9 @@ h2 {
   background: var(--surface-solid);
   box-shadow: 0 10px 24px -12px var(--accent-glow);
 }
+.bio-avatar-dark { display: none; }
+[data-theme="dark"] .bio-avatar-light { display: none; }
+[data-theme="dark"] .bio-avatar-dark { display: block; }
 .bio-identity {
   display: flex;
   flex-direction: column;

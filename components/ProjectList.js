@@ -25,7 +25,7 @@ export default function ProjectList({ projects }) {
             <article
               key={pr.id}
               ref={(el) => (refs.current[pr.id] = el)}
-              className="card project reveal"
+              className="project reveal"
               data-open={open}
               onClick={(e) => {
                 if (e.target.closest("a")) return;

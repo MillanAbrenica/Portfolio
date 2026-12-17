@@ -58,6 +58,7 @@ export default function RootLayout({ children }) {
         <div className="backdrop" aria-hidden="true">
           <i className="glow glow-a" />
           <i className="glow glow-b" />
+          <i className="spot" />
           <i className="grid" />
         </div>
         {children}

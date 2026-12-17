@@ -110,94 +110,119 @@ export default async function Home() {
         {/* ABOUT */}
         <section id="about" className="section">
           <div className="wrap">
-            <div className="section-head reveal">
+            <div className="section-head reveal" data-num="01">
               <span className="section-tag">About</span>
               <h2>Data, systems, and the screens people use.</h2>
             </div>
-            <div className="about-grid">
-              <div className="card about-lead reveal">
-                <p>{p.summary}</p>
-              </div>
-              <dl className="card facts reveal">
-                <div className="fact">
-                  <dt>Location</dt>
-                  <dd>{p.location}</dd>
-                </div>
-                <div className="fact">
-                  <dt>Languages</dt>
-                  <dd>{p.languages}</dd>
-                </div>
-                <div className="fact">
-                  <dt>Focus</dt>
-                  <dd>{p.headline}</dd>
-                </div>
-              </dl>
-            </div>
           </div>
+          <dl className="about-board reveal">
+            <div className="about-row">
+              <dt>Profile</dt>
+              <dd className="about-summary">{p.summary}</dd>
+            </div>
+            <div className="about-row">
+              <dt>Location</dt>
+              <dd>{p.location}</dd>
+            </div>
+            <div className="about-row">
+              <dt>Languages</dt>
+              <dd>{p.languages}</dd>
+            </div>
+            <div className="about-row">
+              <dt>Focus</dt>
+              <dd>{p.headline}</dd>
+            </div>
+          </dl>
         </section>
 
         {/* PROJECTS */}
         <section id="projects" className="section">
           <div className="wrap">
-            <div className="section-head reveal">
+            <div className="section-head reveal" data-num="02">
               <span className="section-tag">Projects</span>
               <h2>Things I&apos;ve built and shipped.</h2>
             </div>
-            <ProjectList projects={projects} />
           </div>
+          <ProjectList projects={projects} />
         </section>
 
         {/* SKILLS */}
         <section id="skills" className="section">
           <div className="wrap">
-            <div className="section-head reveal">
+            <div className="section-head reveal" data-num="03">
               <span className="section-tag">Skills</span>
               <h2>Tools I work with every day.</h2>
             </div>
-            <div className="skills reveal">
-              {skills.map((s) => (
-                <div key={s.id} className="skill">
-                  <h3>{s.category}</h3>
-                  <div className="chips">
-                    {split(s.items).map((x) => <span className="chip" key={x}>{x}</span>)}
+          </div>
+          <div className="skills-board reveal">
+            {skills.map((s, i) => {
+                const items = split(s.items);
+                const chars = items.reduce((n, x) => n + x.length, 0);
+                // keep the scroll speed roughly steady from row to row
+                const dur = Math.max(14, Math.round(items.length * 3 + chars * 0.22));
+                return (
+                  <div
+                    key={s.id}
+                    className="skill-row"
+                    style={{ "--dur": `${dur}s`, "--dir": i % 2 ? "reverse" : "normal" }}
+                  >
+                    <div className="skill-label">
+                      <h3>{s.category}</h3>
+                    </div>
+                    <div className="skill-viewport">
+                      <div className="skill-track">
+                        {Array.from({ length: 4 }, (_, copy) => (
+                          <div className="skill-set" key={copy} aria-hidden={copy > 0 ? "true" : undefined}>
+                            {items.map((x, j) => (
+                              <span className="skill-item" key={`${copy}-${j}`}>{x}</span>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                );
+            })}
           </div>
         </section>
 
         {/* CERTIFICATIONS */}
         <section id="certs" className="section">
           <div className="wrap">
-            <div className="section-head reveal">
+            <div className="section-head reveal" data-num="04">
               <span className="section-tag">Certifications</span>
               <h2>Proof I keep learning.</h2>
             </div>
-            <CertList certs={certs} />
           </div>
+          <CertList certs={certs} />
         </section>
 
         {/* EDUCATION */}
         <section id="education" className="section">
           <div className="wrap">
-            <div className="section-head reveal">
+            <div className="section-head reveal" data-num="05">
               <span className="section-tag">Education</span>
               <h2>Where I&apos;m studying.</h2>
             </div>
+          </div>
+          <div className="edu-board">
             {education.map((e) => (
-              <article key={e.id} className="card edu reveal">
-                <span className="tag">{e.period}</span>
-                <h3>{e.degree}</h3>
-                <div className="meta">{e.school}</div>
-                {e.details && (
-                  <>
-                    <div className="edu-sub">Coursework &amp; honors</div>
-                    <div className="chips">
-                      {split(e.details).map((d) => <span className="chip" key={d}>{d}</span>)}
-                    </div>
-                  </>
-                )}
+              <article key={e.id} className="edu reveal">
+                <div className="edu-period">
+                  <span className="tag">{e.period}</span>
+                </div>
+                <div className="edu-main">
+                  <h3>{e.degree}</h3>
+                  <div className="meta">{e.school}</div>
+                  {e.details && (
+                    <>
+                      <div className="edu-sub">Coursework &amp; honors</div>
+                      <div className="chips">
+                        {split(e.details).map((d) => <span className="chip" key={d}>{d}</span>)}
+                      </div>
+                    </>
+                  )}
+                </div>
               </article>
             ))}
           </div>
@@ -205,9 +230,11 @@ export default async function Home() {
 
         {/* CONTACT */}
         <section id="contact" className="section">
-          <div className="wrap">
-            <div className="card contact reveal">
+          <div className="contact-band reveal" data-num="06">
+            <div className="contact-label">
               <span className="section-tag">Contact</span>
+            </div>
+            <div className="contact-main">
               <h2>Let&apos;s build something together.</h2>
               <p>I&apos;m looking for an OJT placement where I can learn from a real team and contribute from day one.</p>
               <div className="cta">

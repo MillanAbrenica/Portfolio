@@ -26,6 +26,22 @@ export default function Effects() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
+    // Soft spotlight that follows the pointer across the backdrop.
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let px = 0, py = 0, praf = 0;
+    const paintSpot = () => {
+      praf = 0;
+      const root = document.documentElement.style;
+      root.setProperty("--mx", `${px}px`);
+      root.setProperty("--my", `${py}px`);
+    };
+    const onPointer = (e) => {
+      px = e.clientX;
+      py = e.clientY;
+      if (!praf) praf = requestAnimationFrame(paintSpot);
+    };
+    if (!reduced) window.addEventListener("pointermove", onPointer, { passive: true });
+
     const reveal = new IntersectionObserver(
       (entries) =>
         entries.forEach((en) => {
@@ -62,7 +78,9 @@ export default function Effects() {
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("pointermove", onPointer);
       if (raf) cancelAnimationFrame(raf);
+      if (praf) cancelAnimationFrame(praf);
       reveal.disconnect();
       spy.disconnect();
       clearTimeout(failsafe);
